@@ -147,3 +147,8 @@ python haupt.py
 ## Version
 
 **1.0.0 — First Release**
+
+## Grafikressourcen / Game Assets
+
+- Grafiken / Graphics: [Kenney](https://kenney.nl/)
+- Lizenz / License: Creative Commons CC0
