@@ -1,33 +1,29 @@
-import pygame
-
 class Einstellungen():
+    # Initialisiert die grundlegenden Spieleinstellungen.
     def __init__(self):
-        """Fenster Einstellungen"""
+        
         self.fenster_breite = 1300
         self.fenster_hoehe = 750
-        self.bg_farbe = (11, 16, 38)
-        self.fps = 60
-        self.feind_punkte = 50
-        self.geschwidigkeitsfaktor = 1.2
-        self.punkte_faktor = 1.5
-        self.dynamische_einstellungen()
+        self.hintergrundfarbe = (11, 16, 38)
+        self.fps = 60    
+        self.geschwindigkeitsfaktor = 1.2
+        self.punktefaktor = 1.5
+        self.dynamische_einstellungen_initialisieren()
 
-    def dynamische_einstellungen(self):
-        """Ragner Einstellungen"""
-        self.ragner_geschwindigkeit = 7
-        self.ragner_limit = 3
-        
-        """Kugel Einstellungen"""
+    # Setzt die dynamischen Spieleinstellungen auf ihre Anfangswerte zurück.
+    def dynamische_einstellungen_initialisieren(self):
+        self.ranger_geschwindigkeit = 7
+        self.ranger_anzahl = 3    
         self.kugel_geschwindigkeit = 5
         self.kugel_limit = 3
-
-        """Feind Einstellungen"""    
+        self.feindpunkte = 50
         self.feind_geschwindigkeit = 1
         self.feind_absenkschritt = 20
         self.feind_richtung = 1
 
-    def geschwindigkeit_erhoehen(self):
-        self.ragner_geschwindigkeit *= self.geschwidigkeitsfaktor
-        self.kugel_geschwindigkeit *= self.geschwidigkeitsfaktor
-        self.feind_geschwindigkeit *= self.geschwidigkeitsfaktor
-        self.feind_punkte = int(self.feind_punkte * self.geschwidigkeitsfaktor)
+    # Erhöht die Spielgeschwindigkeit und die Punkte pro Feind.
+    def schwierigkeit_erhoehen(self):
+        self.ranger_geschwindigkeit *= self.geschwindigkeitsfaktor
+        self.kugel_geschwindigkeit *= self.geschwindigkeitsfaktor
+        self.feind_geschwindigkeit *= self.geschwindigkeitsfaktor
+        self.feindpunkte = int(self.feindpunkte * self.punktefaktor)
